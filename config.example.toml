@@ -1,0 +1,46 @@
+# Claw-Code Configuration (Example)
+# Copy this file to `config.toml` and adjust as needed.
+
+[llm]
+# Base URL for the LLM server (e.g., llama-server, ollama, etc.)
+base_url = "http://localhost:8080"
+
+# Model alias (optional, for display purposes)
+model_alias = "local-qwen-7b"
+
+# === TURBOQUANT OPTIMIZATION (Scheme B) ===
+# Enable KV cache compression to reduce memory usage by ~3.8x
+# Recommended for systems with limited VRAM/RAM (< 16GB)
+# Use 'turbo4' for best quality/speed balance, 'turbo3' for max compression
+cache_type_k = "turbo4"  # Options: "f16", "q8_0", "q4_0", "turbo2", "turbo3", "turbo4"
+cache_type_v = "turbo4"  # For low-bit models (e.g., Q4_K_M), use "q8_0" for K if quality drops
+
+# Context window (set lower if OOM)
+max_context_length = 32768
+
+[runtime]
+# Max iterations for agent loops (safety guard)
+max_iterations = 50
+
+# Timeout for tool execution (seconds)
+tool_timeout_sec = 300
+
+[memory]
+# SQLite database path for persistent memory
+db_path = "./data/.claw-memory.db"
+
+[fs]
+# Max depth for project indexing
+max_depth = 10
+
+# Max size to index (MB)
+max_size_mb = 500
+
+# Ignore patterns
+ignore_patterns = [
+    "node_modules",
+    ".git",
+    "target",
+    "*.lock",
+    "*.pyc"
+]

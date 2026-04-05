@@ -1,0 +1,21 @@
+[llm]
+base_url = "http://localhost:8080"
+# TurboQuant 优化：KV 缓存压缩 3.8 倍，显著降低显存占用
+cache_type_k = "turbo4"
+cache_type_v = "turbo4"
+# 限制上下文防止 OOM
+max_context_length = 16384
+# 增加超时容忍
+timeout_sec = 120
+
+[runtime]
+# 临时禁用 L1 场景提取，防止死循环报错
+l1_extraction = false
+# 限制并发
+concurrent_requests = 1
+# 限制对话轮数
+max_turns = 3
+
+[memory]
+# 临时禁用混合召回，节省 Embedding 显存
+recall_strategy = "keyword"
